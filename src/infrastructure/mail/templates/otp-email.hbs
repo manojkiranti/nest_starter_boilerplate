@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Your Verification Code</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        color: #333;
+        background-color: #f6f6f6;
+        padding: 20px;
+      }
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .otp {
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 4px;
+        color: #2c3e50;
+        margin: 20px 0;
+      }
+      .note {
+        font-size: 14px;
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Your OTP Code</h2>
+      <p>Use the following one-time password (OTP) to continue your action:</p>
+
+      <p class="otp">
+        <code>{{otpCode}}</code>
+      </p>
+
+      <p class="note">This code will expire in {{expirationMinutes}} minutes. Please don’t share it with anyone.</p>
+    </div>
+  </body>
+</html>
+ 
