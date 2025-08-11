@@ -16,8 +16,8 @@ import { v4 as uuidv4 } from 'uuid';
 import { UsersService } from '../users/services/users.service';
 import { UserEntity } from '../users/entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
-import { InjectQueue } from '@nestjs/bullmq';
-import { Queue } from 'bullmq';
+// import { InjectQueue } from '@nestjs/bullmq';
+// import { Queue } from 'bullmq';
 import { ConfigurationService } from 'src/config/configuration.service';
 import { HttpService } from '@nestjs/axios';
 import { lastValueFrom } from 'rxjs';
@@ -25,6 +25,7 @@ import { lastValueFrom } from 'rxjs';
 import { GoogleTokenResponse, GoogleUserInfo } from './interfaces';
 import { DataSource } from 'typeorm';
 import { OauthProvider } from 'src/common/enums/status.enum';
+import { EmailService } from 'src/email/email.service';
 @Injectable()
 export class AuthService {
   constructor(
@@ -33,7 +34,8 @@ export class AuthService {
     private userService: UsersService,
     private jwtService: JwtService,
     private readonly cfg: ConfigurationService,
-    @InjectQueue('email') private readonly emailQueue: Queue,
+    private readonly emailService: EmailService,
+    // @InjectQueue('email') private readonly emailQueue: Queue,
   ) {}
   private readonly logger = new Logger(AuthService.name);
   async validateUserCredentials(
@@ -117,10 +119,10 @@ export class AuthService {
     const domainHost = this.cfg.domainHost;
     const verifyUrl = `${domainHost}/auth/verify-email?token=${user.verificationToken}`;
 
-    void this.emailQueue.add('email_registration', {
-      to: user.email,
+    this.emailService.sendRegistrationEmail(
+     user.email,
       verifyUrl,
-    });
+    );
     return {
       message:
         'Registration successful. Please check your email for confirmation.',

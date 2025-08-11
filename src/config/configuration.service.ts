@@ -42,27 +42,27 @@ export class ConfigurationService {
     return this.configService.getOrThrow<string>('DATABASE_NAME');
   }
 
-  get redisURL(): string {
-    return this.configService.getOrThrow<string>('REDIS_URL');
-  }
+  // get redisURL(): string {
+  //   return this.configService.getOrThrow<string>('REDIS_URL');
+  // }
 
-  get redisHost(): string {
-    return this.configService.getOrThrow<string>('REDIS_HOST');
-  }
+  // get redisHost(): string {
+  //   return this.configService.getOrThrow<string>('REDIS_HOST');
+  // }
 
-  get redisPort(): number {
-    return (
-      parseInt(this.configService.getOrThrow<string>('REDIS_PORT')) || 6379
-    );
-  }
+  // get redisPort(): number {
+  //   return (
+  //     parseInt(this.configService.getOrThrow<string>('REDIS_PORT')) || 6379
+  //   );
+  // }
 
-  get redisPassword(): string {
-    return this.configService.getOrThrow<string>('REDIS_PASSWORD');
-  }
-  get redisSSL(): boolean {
-    const redisSSL = this.configService.getOrThrow<string>('REDIS_SSL');
-    return redisSSL.toLowerCase() === 'true';
-  }
+  // get redisPassword(): string {
+  //   return this.configService.getOrThrow<string>('REDIS_PASSWORD');
+  // }
+  // get redisSSL(): boolean {
+  //   const redisSSL = this.configService.getOrThrow<string>('REDIS_SSL');
+  //   return redisSSL.toLowerCase() === 'true';
+  // }
 
   get mailProvider(): string {
     return this.configService.getOrThrow<string>('MAIL_PROVIDER');

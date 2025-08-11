@@ -53,24 +53,7 @@ export class UsersController {
     return await this.usersService.findOneWithProfile(id);
   }
 
-  @Post('feedback')
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({
-    description: 'Submit feedback with optional file upload',
-    type: CreateFeedbackDto,
-  })
-  @UseInterceptors(FileInterceptor('file'))
-  async createFeedback(
-    @UploadedFile() file: Express.Multer.File,
-    @Body() dto: CreateFeedbackDto,
-    @Req() req: any,
-  ) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
-    const userId = req.user?.id;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
-    const userEmail = req.user?.username;
-    return this.feedbackService.createFeedback(dto, file, userId, userEmail);
-  }
+ 
 
   @ApiBody({
     description: 'User profile update',

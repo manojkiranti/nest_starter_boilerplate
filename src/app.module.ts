@@ -15,9 +15,9 @@ import { APP_GUARD } from '@nestjs/core';
 import { getDatabaseConfig } from './config/database.config';
 import { getCacheConfig } from './config/cache.config';
 import { SchedulerModule } from './scheduler/scheduler.module';
-import { BullModule } from '@nestjs/bullmq';
+// import { BullModule } from '@nestjs/bullmq';
 import { MailModule } from './infrastructure/mail/mail.module';
-import { WorkersModule } from './worker/worker.module';
+// import { WorkersModule } from './worker/worker.module';
 import { EmailModule } from './email/email.module';
 import { ConfigurationModule } from './config/config.module';
 import { ConfigurationService } from './config/configuration.service';
@@ -55,27 +55,27 @@ import { GoogleDriveModule } from './modules/google-drive/google-drive.module';
       },
     ]),
     ScheduleModule.forRoot(),
-    BullModule.forRootAsync({
-      imports: [ConfigurationModule],
-      inject: [ConfigurationService],
-      // eslint-disable-next-line @typescript-eslint/require-await
-      useFactory: async (cfg: ConfigurationService) => ({
-        connection: {
-          host: cfg.redisHost,
-          port: cfg.redisPort,
-          ...(cfg.isProduction && {
-            password: cfg.redisPassword,
-            tls: { rejectUnauthorized: false },
-          }),
-        },
-        defaultJobOptions: {
-          attempts: 3,
-          removeOnComplete: 1000,
-          removeOnFail: 3000,
-          backoff: 2000,
-        },
-      }),
-    }),
+    // BullModule.forRootAsync({
+    //   imports: [ConfigurationModule],
+    //   inject: [ConfigurationService],
+    //   // eslint-disable-next-line @typescript-eslint/require-await
+    //   useFactory: async (cfg: ConfigurationService) => ({
+    //     connection: {
+    //       host: cfg.redisHost,
+    //       port: cfg.redisPort,
+    //       ...(cfg.isProduction && {
+    //         password: cfg.redisPassword,
+    //         tls: { rejectUnauthorized: false },
+    //       }),
+    //     },
+    //     defaultJobOptions: {
+    //       attempts: 3,
+    //       removeOnComplete: 1000,
+    //       removeOnFail: 3000,
+    //       backoff: 2000,
+    //     },
+    //   }),
+    // }),
 
     MailModule,
     AzureModule,
@@ -86,7 +86,7 @@ import { GoogleDriveModule } from './modules/google-drive/google-drive.module';
     UploadModule,
     PdfModule,
     GoogleDriveModule,
-    WorkersModule,
+    // WorkersModule,
     EmailModule,
     GoogleModule,
   ],

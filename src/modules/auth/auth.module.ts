@@ -7,9 +7,9 @@ import { AuthService } from './auth.service';
 import { LocalStrategy } from './local.strategy';
 import { JwtStrategy } from './jwt.strategy';
 import { AuthController } from './auth.controller';
-import { WorkersModule } from 'src/worker/worker.module';
 import { ConfigurationModule } from 'src/config/config.module';
 import { HttpModule } from '@nestjs/axios';
+import { EmailModule } from 'src/email/email.module';
 
 @Module({
   imports: [
@@ -17,8 +17,8 @@ import { HttpModule } from '@nestjs/axios';
     UsersModule,
     PassportModule,
     JwtModule.registerAsync(jwtConfig),
-    WorkersModule,
     ConfigurationModule,
+    EmailModule,
   ],
   providers: [AuthService, LocalStrategy, JwtStrategy],
   controllers: [AuthController],
